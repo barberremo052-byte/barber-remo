@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>BARBER REMO | Premium Barber Shop</title>
+<meta name="description" content="BARBER REMO - Berber premium në Fushë-Prezë, Shqipëri. Rezervo takimin tënd online.">
+<style>
+:root {
+  --gold: #c9a45c;
+  --black: #090909;
+  --panel: #151515;
+  --white: #f5f1e8;
+  --muted: #aaa49a;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(9,9,9,.96);
+  border-bottom: 1px solid #302719;
+  padding: 18px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+nav a {
+  color: var(--white);
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 13px;
+}
+nav a:hover { color: var(--gold); }
+.hero {
+  min-height: 590px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 70px 20px;
+  background: radial-gradient(ellipse at center, #302719 0%, #111 42%, #090909 75%);
+}
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(48px, 9vw, 94px);
+  letter-spacing: 8px;
+  margin: 22px 0 12px;
+}
+h1 span { color: var(--gold); }
+.hero p {
+  color: var(--muted);
+  letter-spacing: 2px;
+  line-height: 1.8;
+}
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: #090909;
+  padding: 16px 28px;
+  margin-top: 25px;
+  border: 0;
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+.btn:hover { background: #e4c47e; }
+section { padding: 75px 8%; }
+.section-title {
+  text-align: center;
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+.section-sub {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 40px;
+}
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  max-width: 1050px;
+  margin: auto;
+}
+.service {
+  background: var(--panel);
+  border: 1px solid #352c1d;
+  padding: 25px;
+}
+.service h3 { margin: 0 0 12px; }
+.service p { color: var(--muted); font-size: 13px; }
+.price {
+  color: var(--gold);
+  font-size: 23px;
+  font-weight: bold;
+}
+.booking {
+  background: #111;
+}
+form {
+  max-width: 650px;
+  margin: auto;
+  padding: 30px;
+  background: var(--panel);
+  border: 1px solid #47391f;
+}
+label {
+  display: block;
+  margin: 17px 0 8px;
+  color: var(--gold);
+  font-size: 13px;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  background: #090909;
+  border: 1px solid #494034;
+  color: white;
+  font-size: 15px;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 1px solid var(--gold);
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--white);
+  margin-top: 18px;
+}
+.check input { width: auto; }
+form button { width: 100%; }
+.notice {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 18px;
+}
+.info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+.info div {
+  padding: 25px;
+  background: var(--panel);
+  border: 1px solid #352c1d;
+}
+.info h3 { color: var(--gold); }
+.info p { color: var(--muted); line-height: 1.8; }
+.info a { color: var(--gold); }
+footer {
+  text-align: center;
+  padding: 30px;
+  border-top: 1px solid #302719;
+  color: var(--muted);
+  font-size: 12px;
+}
+footer strong { color: var(--gold); }
+@media(max-width:650px) {
+  header { padding: 16px 5%; }
+  .logo { font-size: 19px; }
+  nav a { margin-left: 10px; font-size: 11px; }
+  section { padding: 55px 6%; }
+  form { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">REMO.</div>
+  <nav>
+    <a href="#services">Shërbimet</a>
+    <a href="#booking">Rezervo</a>
+    <a href="#contact">Kontakt</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Premium Barber Experience</div>
+  <h1>BARBER <span>REMO</span></h1>
+  <p>STILI YT. IDENTITETI YT. STANDARDET TONA.</p>
+  <p>Fushë-Prezë · Rinas · Vorë · Albania</p>
+  <a class="btn" href="#booking">REZERVO TAKIMIN</a>
+</div>
+
+<section id="services">
+  <h2 class="section-title">SHËRBIMET TONA</h2>
+  <p class="section-sub">Kujdes profesional. Stil i veçantë.</p>
+  <div class="services">
+    <div class="service">
+      <h3>Haircut</h3>
+      <p>Prerje profesionale flokësh</p>
+      <div class="price">500 ALL</div>
+    </div>
+    <div class="service">
+      <h3>Skin Fade</h3>
+      <p>Fade i pastër dhe preciz</p>
+      <div class="price">700 ALL</div>
+    </div>
+    <div class="service">
+      <h3>Haircut + Beard</h3>
+      <p>Flokë dhe mjekër</p>
+      <div class="price">1,000 ALL</div>
+    </div>
+    <div class="service">
+      <h3>Beard Trim</h3>
+      <p>Formësim profesional i mjekrës</p>
+      <div class="price">400 ALL</div>
+    </div>
+    <div class="service">
+      <h3>Kids Haircut</h3>
+      <p>Prerje për fëmijë</p>
+      <div class="price">400 ALL</div>
+    </div>
+    <div class="service">
+      <h3>Hair Washing</h3>
+      <p>Larje flokësh</p>
+      <div class="price">100 ALL</div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <h2 class="section-title">REZERVO TAKIMIN</h2>
+  <p class="section-sub">Zgjidh shërbimin dhe orarin që preferon.</p>
+
+  <form id="bookingForm">
+    <label for="name">Emri dhe mbiemri</label>
+    <input id="name" type="text" placeholder="Emri juaj" required>
+
+    <label for="phone">Numri i telefonit</label>
+    <input id="phone" type="tel" placeholder="+355..." required>
+
+    <label for="service">Zgjidh shërbimin</label>
+    <select id="service" required>
+      <option value="Haircut" data-price="500" data-duration="30">Haircut — 500 ALL</option>
+      <option value="Skin Fade" data-price="700" data-duration="45">Skin Fade — 700 ALL</option>
+      <option value="Haircut + Beard" data-price="1000" data-duration="45">Haircut + Beard — 1,000 ALL</option>
+      <option value="Beard Trim" data-price="400" data-duration="15">Beard Trim — 400 ALL</option>
+      <option value="Kids Haircut" data-price="400" data-duration="30">Kids Haircut — 400 ALL</option>
+      <option value="Hair Washing" data-price="100" data-duration="10">Hair Washing — 100 ALL</option>
+    </select>
+
+    <label class="check">
+      <input type="checkbox" id="wash">
+      Shto larjen e flokëve (+100 ALL / 10 min)
+    </label>
+
+    <label for="date">Data</label>
+    <input id="date" type="date" required>
+
+    <label for="time">Ora e preferuar</label>
+    <select id="time" required>
+      <option value="">Zgjidh orën</option>
+    </select>
+
+    <label for="notes">Shënime (opsionale)</label>
+    <textarea id="notes" rows="3" placeholder="Shënime shtesë..."></textarea>
+
+    <p id="total" class="price">Totali: 500 ALL</p>
+    <button class="btn" type="submit">VAZHDO NË WHATSAPP</button>
+    <p class="notice">
+      Kjo është një kërkesë për rezervim. Takimi konfirmohet nga BARBER REMO në WhatsApp.
+      Orari nuk bllokohet automatikisht në këtë version.
+    </p>
+  </form>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">NA GJENI</h2>
+  <p class="section-sub">Ju mirëpresim në BARBER REMO.</p>
+  <div class="info">
+    <div>
+      <h3>ADRESA</h3>
+      <p>Rruga Nacionale Fushë-Krujë–Vorë, KM 3,<br>Fushë-Prezë, Albania</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=Fushe-Preze+Albania" target="_blank">Shiko në hartë</a>
+    </div>
+    <div>
+      <h3>ORARI</h3>
+      <p>E Hënë: 09:00–21:00<br>
+      E Martë: Mbyllur<br>
+      E Mërkurë – E Diel: 09:00–21:00</p>
+    </div>
+    <div>
+      <h3>TELEFON</h3>
+      <p>+355 67 533 7070</p>
+      <a href="tel:+355675337070">Na telefono</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>BARBER REMO</strong><br><br>
+  Premium Barber Experience · Albania<br>
+  © 2026 BARBER REMO. All rights reserved.
+</footer>
+
+<script>
+const service = document.getElementById("service");
+const wash = document.getElementById("wash");
+const total = document.getElementById("total");
+const date = document.getElementById("date");
+const time = document.getElementById("time");
+
+function updateTotal() {
+  let price = Number(service.selectedOptions[0].dataset.price);
+  if (wash.checked && service.value !== "Hair Washing") price += 100;
+  total.textContent = "Totali: " + price.toLocaleString("en-US") + " ALL";
+}
+service.addEventListener("change", updateTotal);
+wash.addEventListener("change", updateTotal);
+
+const today = new Date();
+const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+  .toISOString().split("T")[0];
+date.min = localToday;
+
+function updateTimes() {
+  time.innerHTML = '<option value="">Zgjidh orën</option>';
+  if (!date.value) return;
+
+  const selected = new Date(date.value + "T12:00:00");
+  if (selected.getDay() === 2) {
+    time.innerHTML = '<option value="">Të martën jemi mbyllur</option>';
+    return;
+  }
+
+  for (let hour = 9; hour < 21; hour++) {
+    for (let minute of [0, 30]) {
+      const value = String(hour).padStart(2,"0") + ":" + String(minute).padStart(2,"0");
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      time.appendChild(option);
+    }
+  }
+}
+date.addEventListener("change", updateTimes);
+
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  if (!date.value || !time.value) {
+    alert("Ju lutem zgjidhni datën dhe orën.");
+    return;
+  }
+
+  const selected = new Date(date.value + "T12:00:00");
+  if (selected.getDay() === 2) {
+    alert("Të martën jemi të mbyllur.");
+    return;
+  }
+
+  const chosen = service.selectedOptions[0];
+  let price = Number(chosen.dataset.price);
+  let duration = Number(chosen.dataset.duration);
+  if (wash.checked && service.value !== "Hair Washing") {
+    price += 100;
+    duration += 10;
+  }
+
+  const message =
+    "Përshëndetje BARBER REMO! Dua të kërkoj një rezervim.%0A%0A" +
+    "Emri: " + encodeURIComponent(document.getElementById("name").value) + "%0A" +
+    "Telefoni: " + encodeURIComponent(document.getElementById("phone").value) + "%0A" +
+    "Shërbimi: " + encodeURIComponent(chosen.value) + "%0A" +
+    "Data: " + encodeURIComponent(date.value) + "%0A" +
+    "Ora: " + encodeURIComponent(time.value) + "%0A" +
+    "Kohëzgjatja: " + duration + " minuta%0A" +
+    "Totali: " + price + " ALL%0A" +
+    "Shënime: " + encodeURIComponent(document.getElementById("notes").value);
+
+  window.open("https://wa.me/355675337070?text=" + message, "_blank");
+});
+updateTotal();
+</script>
+</body>
+</html>
