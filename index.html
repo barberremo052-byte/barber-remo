@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#090909">
 <title>BARBER REMO | Premium Barber Shop</title>
 <meta name="description" content="BARBER REMO - Berber premium në Fushë-Prezë, Shqipëri. Rezervo takimin tënd online.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root {
   --gold: #c9a45c;
@@ -86,6 +87,10 @@ h1 span { color: var(--gold); }
   cursor: pointer;
 }
 .btn:hover { background: #e4c47e; }
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 section { padding: 75px 8%; }
 .section-title {
   text-align: center;
@@ -145,6 +150,9 @@ input, select, textarea {
 input:focus, select:focus, textarea:focus {
   outline: 1px solid var(--gold);
 }
+select option:disabled {
+  color: #666;
+}
 .check {
   display: flex;
   align-items: center;
@@ -154,6 +162,25 @@ input:focus, select:focus, textarea:focus {
 }
 .check input { width: auto; }
 form button { width: 100%; }
+.status-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  display: none;
+}
+.status-box.error {
+  display: block;
+  background: rgba(180, 40, 40, 0.18);
+  border: 1px solid #a83232;
+  color: #ffb3b3;
+}
+.status-box.success {
+  display: block;
+  background: rgba(201, 164, 92, 0.15);
+  border: 1px solid var(--gold);
+  color: var(--white);
+}
 .notice {
   color: var(--muted);
   font-size: 12px;
@@ -280,17 +307,18 @@ footer strong { color: var(--gold); }
 
     <label for="time">Ora e preferuar</label>
     <select id="time" required>
-      <option value="">Zgjidh orën</option>
+      <option value="">Zgjidh fillimisht datën</option>
     </select>
 
     <label for="notes">Shënime (opsionale)</label>
     <textarea id="notes" rows="3" placeholder="Shënime shtesë..."></textarea>
 
     <p id="total" class="price">Totali: 500 ALL</p>
-    <button class="btn" type="submit">VAZHDO NË WHATSAPP</button>
+    <button id="submitBtn" class="btn" type="submit">REZERVO & VAZHDO NË WHATSAPP</button>
+    <div id="statusBox" class="status-box"></div>
     <p class="notice">
-      Kjo është një kërkesë për rezervim. Takimi konfirmohet nga BARBER REMO në WhatsApp.
-      Orari nuk bllokohet automatikisht në këtë version.
+      Rezervimi regjistrohet automatikisht në sistemin e BARBER REMO dhe hapet në WhatsApp për konfirmim final.
+      Oraret e zëna bllokohen automatikisht.
     </p>
   </form>
 </section>
@@ -321,87 +349,59 @@ footer strong { color: var(--gold); }
 <footer>
   <strong>BARBER REMO</strong><br><br>
   Premium Barber Experience · Albania<br>
-  © 2026 BARBER REMO. All rights reserved.
+  ©️ 2026 BARBER REMO. All rights reserved.
 </footer>
 
 <script>
+const SUPABASE_URL = "https://lqdckyobnhjrzzqcaac.supabase.co";
+const SUPABASE_KEY = "sb_publishable____4UPpuBKNTIK-TroqfEow_1U55nf79";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 const service = document.getElementById("service");
 const wash = document.getElementById("wash");
 const total = document.getElementById("total");
 const date = document.getElementById("date");
 const time = document.getElementById("time");
+const submitBtn = document.getElementById("submitBtn");
+const statusBox = document.getElementById("statusBox");
 
-function updateTotal() {
-  let price = Number(service.selectedOptions[0].dataset.price);
-  if (wash.checked && service.value !== "Hair Washing") price += 100;
-  total.textContent = "Totali: " + price.toLocaleString("en-US") + " ALL";
+function showStatus(msg, type) {
+  statusBox.textContent = msg;
+  statusBox.className = "status-box " + type;
 }
-service.addEventListener("change", updateTotal);
-wash.addEventListener("change", updateTotal);
 
-const today = new Date();
-const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
-  .toISOString().split("T")[0];
-date.min = localToday;
-
-function updateTimes() {
-  time.innerHTML = '<option value="">Zgjidh orën</option>';
-  if (!date.value) return;
-
-  const selected = new Date(date.value + "T12:00:00");
-  if (selected.getDay() === 2) {
-    time.innerHTML = '<option value="">Të martën jemi mbyllur</option>';
-    return;
-  }
-
-  for (let hour = 9; hour < 21; hour++) {
-    for (let minute of [0, 30]) {
-      const value = String(hour).padStart(2,"0") + ":" + String(minute).padStart(2,"0");
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = value;
-      time.appendChild(option);
-    }
-  }
+function clearStatus() {
+  statusBox.textContent = "";
+  statusBox.className = "status-box";
 }
-date.addEventListener("change", updateTimes);
 
-document.getElementById("bookingForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  if (!date.value || !time.value) {
-    alert("Ju lutem zgjidhni datën dhe orën.");
-    return;
-  }
-
-  const selected = new Date(date.value + "T12:00:00");
-  if (selected.getDay() === 2) {
-    alert("Të martën jemi të mbyllur.");
-    return;
-  }
-
+function getSelectedDetails() {
   const chosen = service.selectedOptions[0];
   let price = Number(chosen.dataset.price);
   let duration = Number(chosen.dataset.duration);
+  let serviceLabel = chosen.value;
+
   if (wash.checked && service.value !== "Hair Washing") {
     price += 100;
     duration += 10;
+    serviceLabel += " + Hair Washing";
   }
 
-  const message =
-    "Përshëndetje BARBER REMO! Dua të kërkoj një rezervim.%0A%0A" +
-    "Emri: " + encodeURIComponent(document.getElementById("name").value) + "%0A" +
-    "Telefoni: " + encodeURIComponent(document.getElementById("phone").value) + "%0A" +
-    "Shërbimi: " + encodeURIComponent(chosen.value) + "%0A" +
-    "Data: " + encodeURIComponent(date.value) + "%0A" +
-    "Ora: " + encodeURIComponent(time.value) + "%0A" +
-    "Kohëzgjatja: " + duration + " minuta%0A" +
-    "Totali: " + price + " ALL%0A" +
-    "Shënime: " + encodeURIComponent(document.getElementById("notes").value);
+  return { serviceLabel, price, duration };
+}
 
-  window.open("https://wa.me/355675337070?text=" + message, "_blank");
+function updateTotal() {
+  const { price } = getSelectedDetails();
+  total.textContent = "Totali: " + price.toLocaleString("en-US") + " ALL";
+}
+
+service.addEventListener("change", () => {
+  updateTotal();
+  if (date.value) updateTimes();
 });
-updateTotal();
-</script>
-</body>
-</html>
+wash.addEventListener("change", () => {
+  updateTotal();
+  if (date.value) updateTimes();
+});
+
+const today =
